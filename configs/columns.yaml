@@ -1,0 +1,22 @@
+# Column mapping from CIC-IDS2017 CSV headers to base fields and metadata.
+# RST Flag Count matches BasicFlow.checkFlags() and is kept directly.
+
+base_fields:
+  duration_us: "Flow Duration"
+  fwd_pkts: "Total Fwd Packet"
+  bwd_pkts: "Total Bwd packets"
+  fwd_bytes: "Total Length of Fwd Packet"
+  bwd_bytes: "Total Length of Bwd Packet"
+  syn_cnt: "SYN Flag Count"
+  rst_cnt: "RST Flag Count"
+
+metadata:
+  src_ip: "Src IP"
+  src_port: "Src Port"
+  dst_ip: "Dst IP"
+  dst_port: "Dst Port"
+  protocol: "Protocol"
+  flow_id: "Flow ID"
+  timestamp: "Timestamp"
+
+label_column: "Label"

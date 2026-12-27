@@ -1,0 +1,67 @@
+paths:
+  raw_data_dir: data/CICIDS2017_improved
+  splits_dir: data/splits
+  processed_dir: data/processed
+  columns_config: configs/columns.yaml
+  labels_config: configs/labels.yaml
+  feature_schema: artifacts/feature_schema.json
+  data_summary: artifacts/data_summary.json
+  sample_replay: fixtures/sample_replay.csv
+  models_dir: artifacts/models
+  layer2_validation_results: artifacts/layer2_validation_results.json
+  rules_config: configs/rules.yaml
+  layer3_model: artifacts/models/layer3_zeroday.joblib
+  alerts_replay: data/alerts_replay.jsonl
+  alerts_live: data/alerts_live.jsonl
+  benchmark_results: artifacts/benchmark_results.json
+  allowlist_config: configs/allowlist.yaml
+  feedback_log: data/feedback.jsonl
+data:
+  random_state: 42
+  split_ratios:
+    train: 0.7
+    val: 0.15
+    test: 0.15
+  allowed_protocols:
+  - 6
+  - 17
+  - TCP
+  - UDP
+  conflict_majority_threshold: 0.95
+  max_distinct_vector_loss_ratio: 0.5
+  fixture_sample_size: 500
+  port_spread_window_sec: 10
+  port_spread_threshold: 50
+features:
+  dtype: float32
+  schema_version: 1
+layer2:
+  active_run_id: xgb_depth_10_est_300
+  model_family: xgboost
+  active_model_path: artifacts/models/layer2_production.joblib
+  threshold: 0.99
+  reference_threshold: 0.65
+  classes:
+  - BENIGN
+  - DOS_DDOS
+  - PORTSCAN
+  - BRUTE_FORCE
+  - WEB_ATTACK
+  - BOTNET
+layer3:
+  model_path: artifacts/models/layer3_zeroday.joblib
+  n_estimators: 100
+  random_state: 42
+  target_fpr: 0.02
+  threshold_2017: 0.1036519969628692
+incident_engine:
+  grouping_window_sec: 60.0
+extractor:
+  flow_timeout_sec: 120.0
+  max_flows: 100000
+calibration:
+  threshold_mode: '2017'
+  min_clean_flows: 1000
+  target_fpr: 0.02
+  local_calibration_path: data/layer3_calibration.json
+  use_local_medians_iqrs: false

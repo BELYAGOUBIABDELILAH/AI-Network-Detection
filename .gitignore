@@ -1,0 +1,50 @@
+# Dataset & runtime logs (all raw/extracted CSVs and alert logs live under data/)
+data/
+
+# Secrets & credentials
+.env
+.env.*
+*.pem
+*.key
+credentials*
+*secret*
+*token*
+secrets/
+
+# Large archives & packet captures (>50 MB / raw binaries)
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+*.pcap
+*.pcapng
+
+# Model artifacts (>50 MB artifacts must not be committed;
+# keep small JSON metadata like artifacts/feature_schema.json and artifacts/benchmark_results.json tracked)
+artifacts/*.joblib
+artifacts/*.pkl
+artifacts/*.onnx
+artifacts/*.ubj
+artifacts/models/*
+!artifacts/models/layer2_production.joblib
+!artifacts/models/layer2_production.meta.json
+!artifacts/models/layer3_zeroday.joblib
+!artifacts/models/layer3_zeroday.meta.json
+
+# Ensure small test fixture is NOT ignored
+!fixtures/sample_replay.csv
+
+# Excluded project docs, notebooks, caches, and virtual environments
+PLAN.md
+docs/progress.md
+docs/test_report.md
+notebooks/
+*.ipynb
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+.DS_Store

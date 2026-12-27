@@ -1,0 +1,6351 @@
+{
+  "data_isolation": {
+    "train_csv": "data/processed/train.csv",
+    "val_csv": "data/processed/val.csv",
+    "test_touched": false,
+    "train_rows": 1096870,
+    "val_rows": 235044,
+    "train_class_counts": {
+      "BENIGN": 904387,
+      "DOS_DDOS": 185075,
+      "PORTSCAN": 1968,
+      "BRUTE_FORCE": 4852,
+      "WEB_ATTACK": 73,
+      "BOTNET": 515
+    },
+    "val_class_counts": {
+      "BENIGN": 193797,
+      "DOS_DDOS": 39659,
+      "PORTSCAN": 422,
+      "BRUTE_FORCE": 1039,
+      "WEB_ATTACK": 16,
+      "BOTNET": 111
+    }
+  },
+  "feature_schema": {
+    "feature_order": [
+      "flow_duration_us",
+      "tot_fwd_pkts",
+      "tot_bwd_pkts",
+      "totlen_fwd_bytes",
+      "totlen_bwd_bytes",
+      "flow_bytes_per_s",
+      "flow_pkts_per_s",
+      "fwd_pkt_len_mean",
+      "bwd_pkt_len_mean",
+      "flow_iat_mean_us",
+      "syn_flag_cnt",
+      "rst_flag_cnt"
+    ],
+    "dtype": "float32",
+    "version": 1
+  },
+  "package_versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "onnx": "1.24.0",
+    "skl2onnx": "1.21.0",
+    "onnxruntime": "1.32.0",
+    "joblib": "1.6.0"
+  },
+  "decision_rule": "pred_class = argmax_c P(c); alert if pred_class != BENIGN and P(pred_class) >= threshold else BENIGN",
+  "threshold_search_grid": {
+    "min": 0.5,
+    "max": 0.99,
+    "step": 0.01,
+    "reference_threshold": 0.65,
+    "max_benign_fpr": 0.01
+  },
+  "runs": [
+    {
+      "run_id": "rf_depth_10",
+      "model_family": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "max_depth": 10,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "class_weight=balanced_subsample",
+      "train_time_sec": 375.955,
+      "val_predict_time_sec": 1.201,
+      "model_path": "artifacts/models/rf_depth_10.joblib",
+      "model_file_size_bytes": 4829577,
+      "model_file_size_mb": 4.6058,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9719332102872792,
+          "benign_fpr": 0.0002373617754660805,
+          "benign_fp_count": 46,
+          "benign_total_count": 193797,
+          "alerts_total": 41186,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9994480496033179,
+              "recall": 0.9997626382245339,
+              "f1": 0.9996053191626575,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999494541043267,
+              "recall": 0.9976550089513099,
+              "f1": 0.9988009138298812,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9078947368421053,
+              "recall": 0.981042654028436,
+              "f1": 0.9430523917995444,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9990356798457087,
+              "recall": 0.9971126082771896,
+              "f1": 0.9980732177263969,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 0.9910714285714286,
+              "recall": 1.0,
+              "f1": 0.9955156950672646,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193751,
+              2,
+              42,
+              1,
+              0,
+              1
+            ],
+            [
+              93,
+              39566,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              8,
+              0,
+              414,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1036,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.74,
+        "best_metrics": {
+          "threshold": 0.74,
+          "macro_f1": 0.9752889551072087,
+          "benign_fpr": 0.00013932104212139508,
+          "benign_fp_count": 27,
+          "benign_total_count": 193797,
+          "alerts_total": 41125,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9992316379519284,
+              "recall": 0.9998606789578786,
+              "f1": 0.9995460594868408,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747008374023,
+              "recall": 0.9966464106507981,
+              "f1": 0.9983077816785796,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9427917620137299,
+              "recall": 0.976303317535545,
+              "f1": 0.959254947613504,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9990356798457087,
+              "recall": 0.9971126082771896,
+              "f1": 0.9980732177263969,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193770,
+              1,
+              25,
+              1,
+              0,
+              0
+            ],
+            [
+              133,
+              39526,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              0,
+              412,
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              1036,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9551400576120233,
+            "benign_fpr": 0.0007224054035924189,
+            "min_class_f1": 0.8751311647429171,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9549376322683022,
+            "benign_fpr": 0.0007224054035924189,
+            "min_class_f1": 0.8739495798319328,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9550912246339283,
+            "benign_fpr": 0.0007120853263982414,
+            "min_class_f1": 0.8748685594111462,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9560229001687621,
+            "benign_fpr": 0.0006966052106069753,
+            "min_class_f1": 0.8757894736842106,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9606764503874884,
+            "benign_fpr": 0.0006553249018302657,
+            "min_class_f1": 0.8776371308016878,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9622426935731357,
+            "benign_fpr": 0.0005882444000681125,
+            "min_class_f1": 0.8869936034115139,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9624390319469941,
+            "benign_fpr": 0.0005727642842768464,
+            "min_class_f1": 0.8886509635974305,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9629836862819757,
+            "benign_fpr": 0.0005366440140972254,
+            "min_class_f1": 0.8896034297963559,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9641878742364814,
+            "benign_fpr": 0.0004953637053205158,
+            "min_class_f1": 0.896328293736501,
+            "min_class_name": "PORTSCAN"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9660309695071837,
+            "benign_fpr": 0.00043344324215545133,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.969923897984544,
+            "benign_fpr": 0.00030960231582532235,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9716687605218577,
+            "benign_fpr": 0.0002580019298544353,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9716383425343147,
+            "benign_fpr": 0.0002580019298544353,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9713313982707645,
+            "benign_fpr": 0.0002580019298544353,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9713992388629257,
+            "benign_fpr": 0.0002528418912573466,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9719332102872792,
+            "benign_fpr": 0.0002373617754660805,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9724683156755671,
+            "benign_fpr": 0.00022188165967481437,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9741170709627708,
+            "benign_fpr": 0.00018576138949519342,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9748438413601616,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9748235484728989,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.974799009174871,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9745893496654947,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9749522493322399,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9749395623478389,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9752889551072087,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9752584956287139,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9691267125533852,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9686121402029005,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9685156020404103,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9684716468185939,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9684454070069896,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9684225250150127,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9679645797131541,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9679416848484738,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9608433245874618,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9605919711590003,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9602939359054407,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9600232196466365,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9592794692293282,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9588347721184074,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9594898957758051,
+            "benign_fpr": 4.128030877670965e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9525406813632012,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.95036934134183,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9498868267909585,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9403464392654101,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9305118997495696,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9283403278468693,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.924538623609755,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9063716758544195,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.6086956521739131,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.8639796347835613,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.47619047619047616,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "rf_depth_15",
+      "model_family": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "max_depth": 15,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "class_weight=balanced_subsample",
+      "train_time_sec": 384.146,
+      "val_predict_time_sec": 2.151,
+      "model_path": "artifacts/models/rf_depth_15.joblib",
+      "model_file_size_bytes": 10242985,
+      "model_file_size_mb": 9.7685,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9797108572450469,
+          "benign_fpr": 2.580019298544353e-05,
+          "benign_fp_count": 5,
+          "benign_total_count": 193797,
+          "alerts_total": 41218,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9998245849370053,
+              "recall": 0.9999741998070145,
+              "f1": 0.9998993867752946,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747729566095,
+              "recall": 0.999495700849744,
+              "f1": 0.9997351795104604,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9903614457831326,
+              "recall": 0.9739336492890995,
+              "f1": 0.982078853046595,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193792,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              20,
+              39639,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              11,
+              0,
+              411,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.66,
+        "best_metrics": {
+          "threshold": 0.66,
+          "macro_f1": 0.9800230908472898,
+          "benign_fpr": 1.548011579126612e-05,
+          "benign_fp_count": 3,
+          "benign_total_count": 193797,
+          "alerts_total": 41215,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9998194284652967,
+              "recall": 0.9999845198842088,
+              "f1": 0.9999019673602906,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747729566095,
+              "recall": 0.999495700849744,
+              "f1": 0.9997351795104604,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9951573849878934,
+              "recall": 0.9739336492890995,
+              "f1": 0.9844311377245509,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 0.9990375360923965,
+              "f1": 0.9995185363505056,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193794,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              20,
+              39639,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              11,
+              0,
+              411,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1038,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9791655186937552,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9791629867830061,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.979356458903306,
+            "benign_fpr": 5.6760424567975766e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9793589900967258,
+            "benign_fpr": 5.160038597088706e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9793589900967258,
+            "benign_fpr": 5.160038597088706e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9797447763297438,
+            "benign_fpr": 4.128030877670965e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9797377238509531,
+            "benign_fpr": 3.6120270179620945e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9797326597799026,
+            "benign_fpr": 3.6120270179620945e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9797326597799026,
+            "benign_fpr": 3.6120270179620945e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9797326597799026,
+            "benign_fpr": 3.6120270179620945e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9799213341614061,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9799213341614061,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9799137376804948,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9799137376804948,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9797108572450469,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9797108572450469,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9800230908472898,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9800205585898167,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9800180262815378,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9800180262815378,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9734494518623372,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9734469195054684,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9734469195054684,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9734443870977895,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9732384733168234,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9730346047182681,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9730320722133992,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9728251820305013,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9724099273558866,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9724073946543945,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9723215779665186,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9719043453946373,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9718159178624463,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9716065553463314,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.971523116144509,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9713157869775292,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9640427196015283,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9560201750382474,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9547513580520964,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9547412206332643,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9540922378861936,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9530068487506121,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9521243770117053,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9500613570217746,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9403355779341154,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9385568066659502,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9282477867028879,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9240261802971443,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.92037619626156,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.8919685491593583,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.5454545454545454,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "rf_depth_20",
+      "model_family": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "max_depth": 20,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "class_weight=balanced_subsample",
+      "train_time_sec": 394.913,
+      "val_predict_time_sec": 2.124,
+      "model_path": "artifacts/models/rf_depth_20.joblib",
+      "model_file_size_bytes": 11760585,
+      "model_file_size_mb": 11.2158,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.979824773869605,
+          "benign_fpr": 1.548011579126612e-05,
+          "benign_fp_count": 3,
+          "benign_total_count": 193797,
+          "alerts_total": 41216,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9998245867470128,
+              "recall": 0.9999845198842088,
+              "f1": 0.9999045469203482,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747742293527,
+              "recall": 0.9995461307647696,
+              "f1": 0.9997604065522503,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9951456310679612,
+              "recall": 0.9715639810426541,
+              "f1": 0.9832134292565947,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 0.9990375360923965,
+              "f1": 0.9995185363505056,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193794,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              39641,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              12,
+              0,
+              410,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1038,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.5,
+        "best_metrics": {
+          "threshold": 0.5,
+          "macro_f1": 0.9801414553660116,
+          "benign_fpr": 2.580019298544353e-05,
+          "benign_fp_count": 5,
+          "benign_total_count": 193797,
+          "alerts_total": 41230,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999886489108114,
+              "recall": 0.9999741998070145,
+              "f1": 0.9999303425341386,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747793190417,
+              "recall": 0.999747850424872,
+              "f1": 0.9998613019959903,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9904076738609112,
+              "recall": 0.9786729857819905,
+              "f1": 0.9845053635280095,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193792,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              39649,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              413,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9801414553660116,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9799390575057002,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9799390575057002,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.97993652575174,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9799339939469939,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9799339939469939,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9799289301851363,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9801251574018566,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9801226254447409,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9799197370397046,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9799197370397046,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9799197370397046,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9799146729775261,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9797087675436229,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9796280936731462,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.979824773869605,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9794140154546979,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9728429088377012,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9728429088377012,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9728378442896949,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9728378442896949,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9728378442896949,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9728378442896949,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9728378442896949,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9728378442896949,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.972832779538456,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9728302470866194,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9728302470866194,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9725446475062456,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9721334711500899,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9719195420211078,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9716268186993995,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9714169567712329,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9712040603863593,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9712015274970828,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9709855943807568,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9703550200839453,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9630061111789062,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9623719291738442,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9616444967405303,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9606733911511861,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9601500930141594,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9521079646529564,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9508392703503925,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9490705463943158,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9389807553624804,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9374826294624099,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9270744702311108,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9225945276149962,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.8980989761167731,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.5454545454545454,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "rf_depth_25",
+      "model_family": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "max_depth": 25,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "class_weight=balanced_subsample",
+      "train_time_sec": 392.156,
+      "val_predict_time_sec": 2.341,
+      "model_path": "artifacts/models/rf_depth_25.joblib",
+      "model_file_size_bytes": 11796425,
+      "model_file_size_mb": 11.2499,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9728556592525183,
+          "benign_fpr": 2.0640154388354825e-05,
+          "benign_fp_count": 4,
+          "benign_total_count": 193797,
+          "alerts_total": 41215,
+          "min_class_f1": 0.8571428571428571,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999814269278591,
+              "recall": 0.9999793598456116,
+              "f1": 0.9998968077476743,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747742293527,
+              "recall": 0.9995461307647696,
+              "f1": 0.9997604065522503,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9927184466019418,
+              "recall": 0.9691943127962085,
+              "f1": 0.9808153477218226,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 0.9990375360923965,
+              "f1": 0.9995185363505056,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193793,
+              1,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              39641,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              409,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1038,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.51,
+        "best_metrics": {
+          "threshold": 0.51,
+          "macro_f1": 0.9801414553660116,
+          "benign_fpr": 2.580019298544353e-05,
+          "benign_fp_count": 5,
+          "benign_total_count": 193797,
+          "alerts_total": 41230,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999886489108114,
+              "recall": 0.9999741998070145,
+              "f1": 0.9999303425341386,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747793190417,
+              "recall": 0.999747850424872,
+              "f1": 0.9998613019959903,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9904076738609112,
+              "recall": 0.9786729857819905,
+              "f1": 0.9845053635280095,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193792,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              39649,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              413,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9801414553660116,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9801414553660116,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9801389236098329,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9799339939469939,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9799339939469939,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9798533200587705,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9798533200587705,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9798415951130334,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9798365311568817,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9798365311568817,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.979633157828045,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9796306257759945,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9796306257759945,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9796306257759945,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.979424233676155,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9728556592525183,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9730472664804407,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9730472664804407,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9730447342296223,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.972840376589101,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9727596254278496,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.972752028383859,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9725471799536461,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9725471799536461,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9723418389508908,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9723418389508908,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9721284061117162,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9717127125798687,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9717076472454509,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9717051145020063,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9714952525207954,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9714876538396569,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9712798230875003,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9700171366677474,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9696338761312355,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9694219663291767,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9687780527058427,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9610692515934138,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9528180805679908,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9519952761281957,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9514531873615247,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9506929149440114,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9503441530277322,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9475973188640016,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9367703379770645,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9257124980887342,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9218046073184863,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "rf_depth_none",
+      "model_family": "random_forest",
+      "params": {
+        "n_estimators": 100,
+        "class_weight": "balanced_subsample",
+        "random_state": 42,
+        "max_depth": null,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "class_weight=balanced_subsample",
+      "train_time_sec": 399.353,
+      "val_predict_time_sec": 1.293,
+      "model_path": "artifacts/models/rf_depth_none.joblib",
+      "model_file_size_bytes": 11801337,
+      "model_file_size_mb": 11.2546,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9728556592525183,
+          "benign_fpr": 2.0640154388354825e-05,
+          "benign_fp_count": 4,
+          "benign_total_count": 193797,
+          "alerts_total": 41215,
+          "min_class_f1": 0.8571428571428571,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999814269278591,
+              "recall": 0.9999793598456116,
+              "f1": 0.9998968077476743,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747742293527,
+              "recall": 0.9995461307647696,
+              "f1": 0.9997604065522503,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9927184466019418,
+              "recall": 0.9691943127962085,
+              "f1": 0.9808153477218226,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 0.9990375360923965,
+              "f1": 0.9995185363505056,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.75,
+              "f1": 0.8571428571428571,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193793,
+              1,
+              3,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              39641,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              409,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              1038,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0,
+              12,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.52,
+        "best_metrics": {
+          "threshold": 0.52,
+          "macro_f1": 0.9801414553660116,
+          "benign_fpr": 2.580019298544353e-05,
+          "benign_fp_count": 5,
+          "benign_total_count": 193797,
+          "alerts_total": 41230,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999886489108114,
+              "recall": 0.9999741998070145,
+              "f1": 0.9999303425341386,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747793190417,
+              "recall": 0.999747850424872,
+              "f1": 0.9998613019959903,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9904076738609112,
+              "recall": 0.9786729857819905,
+              "f1": 0.9845053635280095,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193792,
+              1,
+              4,
+              0,
+              0,
+              0
+            ],
+            [
+              10,
+              39649,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              9,
+              0,
+              413,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9801414553660116,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9801414553660116,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9801414553660116,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9801389236098329,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9799339939469939,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9798533200587705,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.979850788205455,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9800444835180698,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9798390631603544,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9798365311568817,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.979633157828045,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.979633157828045,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9796306257759945,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9796306257759945,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.979424233676155,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9728556592525183,
+            "benign_fpr": 2.0640154388354825e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9730523308296671,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.973049798680455,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9730447342296223,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9730447342296223,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9727596254278496,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9727570931306615,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9725497123502344,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9723418389508908,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9723418389508908,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9723418389508908,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.972125873516303,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9717101799380711,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9717076472454509,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9717051145020063,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9714927196779137,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9714876538396569,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9712798230875003,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9706507701076776,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9699312419454958,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9696338761312355,
+            "benign_fpr": 1.548011579126612e-05,
+            "min_class_f1": 0.8571428571428571,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9617280137126221,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9610743163361773,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.8148148148148148,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9527370945143413,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9519116030522509,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9514582558132733,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9507030530335135,
+            "benign_fpr": 1.0320077194177412e-05,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9490011430453036,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9470055531332723,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.7692307692307693,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9365427550346421,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.72,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9259651436728585,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6666666666666666,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9123342521937281,
+            "benign_fpr": 5.160038597088706e-06,
+            "min_class_f1": 0.6086956521739131,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "xgb_depth_6_est_100",
+      "model_family": "xgboost",
+      "params": {
+        "tree_method": "hist",
+        "random_state": 42,
+        "max_depth": 6,
+        "n_estimators": 100,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "compute_sample_weight('balanced', y_train)",
+      "train_time_sec": 75.601,
+      "val_predict_time_sec": 2.8,
+      "model_path": "artifacts/models/xgb_depth_6_est_100.joblib",
+      "model_file_size_bytes": 1062880,
+      "model_file_size_mb": 1.0136,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9775386158689651,
+          "benign_fpr": 0.0001599611965097499,
+          "benign_fp_count": 31,
+          "benign_total_count": 193797,
+          "alerts_total": 41263,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9999225930302764,
+              "recall": 0.9998400388034903,
+              "f1": 0.9998813142128811,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9998234952974104,
+              "recall": 0.9998234952974104,
+              "f1": 0.9998234952974104,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.954233409610984,
+              "recall": 0.9881516587677726,
+              "f1": 0.9708963911525029,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9961649089165868,
+              "recall": 1.0,
+              "f1": 0.9980787704130644,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193766,
+              7,
+              20,
+              4,
+              0,
+              0
+            ],
+            [
+              7,
+              39652,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.99,
+        "best_metrics": {
+          "threshold": 0.99,
+          "macro_f1": 0.9800787504237792,
+          "benign_fpr": 4.128030877670965e-05,
+          "benign_fp_count": 8,
+          "benign_total_count": 193797,
+          "alerts_total": 41204,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9997368964094098,
+              "recall": 0.9999587196912233,
+              "f1": 0.999847795747052,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.999974758947953,
+              "recall": 0.9989409717844625,
+              "f1": 0.9994575980423074,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.983451536643026,
+              "recall": 0.985781990521327,
+              "f1": 0.9846153846153847,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193789,
+              1,
+              7,
+              0,
+              0,
+              0
+            ],
+            [
+              42,
+              39617,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              416,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9767894111804344,
+            "benign_fpr": 0.00018576138949519342,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9769766928270065,
+            "benign_fpr": 0.00018060135089810472,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9769766928270065,
+            "benign_fpr": 0.00018060135089810472,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9769766928270065,
+            "benign_fpr": 0.00018060135089810472,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.977164408505191,
+            "benign_fpr": 0.00017544131230101602,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9773550906535053,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9773550906535053,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9773550906535053,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9773550906535053,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9773550906535053,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9773525591423935,
+            "benign_fpr": 0.0001651212351068386,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9775411474308484,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9775386158689651,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9775386158689651,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9775386158689651,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9775386158689651,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9777276427524387,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9777276427524387,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9777276427524387,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9777276427524387,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9777251111397817,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9777251111397817,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9779145781536206,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9779145781536206,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9779145781536206,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9781070178066408,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9781070178066408,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9781070178066408,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9782973690651499,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9782973690651499,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9782973690651499,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9782948373509178,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9782948373509178,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9782948373509178,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9782923055859051,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9784831022704342,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9784831022704342,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9782827076360533,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9782827076360533,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9782827076360533,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9782827076360533,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9782827076360533,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9782852386993968,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9786706827953079,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9789355837747173,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9791256340944982,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9791180378918414,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9795723450023557,
+            "benign_fpr": 7.224054035924189e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9796402020749682,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9800787504237792,
+            "benign_fpr": 4.128030877670965e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "xgb_depth_6_est_300",
+      "model_family": "xgboost",
+      "params": {
+        "tree_method": "hist",
+        "random_state": 42,
+        "max_depth": 6,
+        "n_estimators": 300,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "compute_sample_weight('balanced', y_train)",
+      "train_time_sec": 185.664,
+      "val_predict_time_sec": 6.429,
+      "model_path": "artifacts/models/xgb_depth_6_est_300.joblib",
+      "model_file_size_bytes": 2410379,
+      "model_file_size_mb": 2.2987,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9783074954143096,
+          "benign_fpr": 0.00012900096492721766,
+          "benign_fp_count": 25,
+          "benign_total_count": 193797,
+          "alerts_total": 41259,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9999329153443249,
+              "recall": 0.9998709990350728,
+              "f1": 0.9999019562311975,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.999873925212436,
+              "recall": 0.999873925212436,
+              "f1": 0.999873925212436,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9630484988452656,
+              "recall": 0.9881516587677726,
+              "f1": 0.9754385964912281,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9961649089165868,
+              "recall": 1.0,
+              "f1": 0.9980787704130644,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193772,
+              5,
+              16,
+              4,
+              0,
+              0
+            ],
+            [
+              5,
+              39654,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.99,
+        "best_metrics": {
+          "threshold": 0.99,
+          "macro_f1": 0.9804339359320048,
+          "benign_fpr": 3.6120270179620945e-05,
+          "benign_fp_count": 7,
+          "benign_total_count": 193797,
+          "alerts_total": 41221,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9998297415683381,
+              "recall": 0.9999638797298204,
+              "f1": 0.9998968061503535,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747704107377,
+              "recall": 0.9993948410196929,
+              "f1": 0.9996847216091809,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9881235154394299,
+              "recall": 0.985781990521327,
+              "f1": 0.9869513641755635,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9990384615384615,
+              "recall": 1.0,
+              "f1": 0.9995189995189995,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193790,
+              1,
+              5,
+              1,
+              0,
+              0
+            ],
+            [
+              24,
+              39635,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              416,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9783049643994522,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9783049643994522,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9783074954143096,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9783049639031809,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9783049639031809,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9784957605877111,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9784957605877111,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9784982916510995,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9784982916510995,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9786895346773274,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9786895346773274,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9788812256191134,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9788812256191134,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9788812256191134,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9788812256191134,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9792634260109946,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9792659571162593,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9790655225283907,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9792560263929172,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9793363922625066,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9793363922625066,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9793363922625066,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9793338606012535,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.97933132888922,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.97933132888922,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9799131705193339,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9801029712915247,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9801029705697992,
+            "benign_fpr": 5.6760424567975766e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.980183413287449,
+            "benign_fpr": 5.160038597088706e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9801808805974751,
+            "benign_fpr": 4.6440347373798355e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9804339359320048,
+            "benign_fpr": 3.6120270179620945e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "xgb_depth_8_est_100",
+      "model_family": "xgboost",
+      "params": {
+        "tree_method": "hist",
+        "random_state": 42,
+        "max_depth": 8,
+        "n_estimators": 100,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "compute_sample_weight('balanced', y_train)",
+      "train_time_sec": 69.269,
+      "val_predict_time_sec": 2.64,
+      "model_path": "artifacts/models/xgb_depth_8_est_100.joblib",
+      "model_file_size_bytes": 1244866,
+      "model_file_size_mb": 1.1872,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9778494767560586,
+          "benign_fpr": 0.00013932104212139508,
+          "benign_fp_count": 27,
+          "benign_total_count": 193797,
+          "alerts_total": 41261,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9999329146519561,
+              "recall": 0.9998606789578786,
+              "f1": 0.9998967955002838,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9998991376267083,
+              "recall": 0.999873925212436,
+              "f1": 0.9998865312606376,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9586206896551724,
+              "recall": 0.9881516587677726,
+              "f1": 0.9731621936989499,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9952107279693486,
+              "recall": 1.0,
+              "f1": 0.9975996159385502,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193770,
+              4,
+              18,
+              5,
+              0,
+              0
+            ],
+            [
+              5,
+              39654,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.99,
+        "best_metrics": {
+          "threshold": 0.99,
+          "macro_f1": 0.9800123375121291,
+          "benign_fpr": 4.6440347373798355e-05,
+          "benign_fp_count": 9,
+          "benign_total_count": 193797,
+          "alerts_total": 41213,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9997781572607065,
+              "recall": 0.9999535596526262,
+              "f1": 0.9998658507641347,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999495306349047,
+              "recall": 0.9991679064020778,
+              "f1": 0.9995585657169523,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9857482185273159,
+              "recall": 0.9834123222748815,
+              "f1": 0.9845788849347569,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9990384615384615,
+              "recall": 1.0,
+              "f1": 0.9995189995189995,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193788,
+              2,
+              6,
+              1,
+              0,
+              0
+            ],
+            [
+              33,
+              39626,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              7,
+              0,
+              415,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9770891817355581,
+            "benign_fpr": 0.00017544131230101602,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9770891817355581,
+            "benign_fpr": 0.00017544131230101602,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9770891817355581,
+            "benign_fpr": 0.00017544131230101602,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9772773329594268,
+            "benign_fpr": 0.0001702812737039273,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9776549481357953,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9776524166754527,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9776524166754527,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9776524166754527,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9776524166754527,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9776524166754527,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.977654947648432,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9778444146622718,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9778444146622718,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9778469456837868,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9778494767560586,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9778494767560586,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9778494767560586,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9778469452449238,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9780368539272111,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9780368539272111,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9780368539272111,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9780368539272111,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9780368539272111,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9781146115041878,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9783049634068792,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9783049634068792,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9783049634068792,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9783024317941945,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9783024317941945,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9783024317941945,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9783024317941945,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9783827976793177,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9785735943594093,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9787623057199552,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9787623051153909,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9787623051153909,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9787623051153909,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9787623051153909,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9787623051153909,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9787597733503576,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9787597733503576,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9785593679745421,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9785593679745421,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9789406475542775,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9789406475542775,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9796001983043027,
+            "benign_fpr": 7.224054035924189e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9797814851421561,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9797713563639615,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9800123375121291,
+            "benign_fpr": 4.6440347373798355e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "xgb_depth_8_est_300",
+      "model_family": "xgboost",
+      "params": {
+        "tree_method": "hist",
+        "random_state": 42,
+        "max_depth": 8,
+        "n_estimators": 300,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "compute_sample_weight('balanced', y_train)",
+      "train_time_sec": 187.379,
+      "val_predict_time_sec": 7.687,
+      "model_path": "artifacts/models/xgb_depth_8_est_300.joblib",
+      "model_file_size_bytes": 2645376,
+      "model_file_size_mb": 2.5228,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9784205340277881,
+          "benign_fpr": 0.00012384092633012896,
+          "benign_fp_count": 24,
+          "benign_total_count": 193797,
+          "alerts_total": 41258,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9999329156905039,
+              "recall": 0.9998761590736699,
+              "f1": 0.9999045365766817,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9998991376267083,
+              "recall": 0.999873925212436,
+              "f1": 0.9998865312606376,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9652777777777778,
+              "recall": 0.9881516587677726,
+              "f1": 0.9765807962529274,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9952107279693486,
+              "recall": 1.0,
+              "f1": 0.9975996159385502,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193773,
+              4,
+              15,
+              5,
+              0,
+              0
+            ],
+            [
+              5,
+              39654,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.95,
+        "best_metrics": {
+          "threshold": 0.95,
+          "macro_f1": 0.9801915478088054,
+          "benign_fpr": 6.192046316506448e-05,
+          "benign_fp_count": 12,
+          "benign_total_count": 193797,
+          "alerts_total": 41240,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9999019628077852,
+              "recall": 0.9999380795368349,
+              "f1": 0.9999200208461795,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999243398653249,
+              "recall": 0.9997226354673593,
+              "f1": 0.9998234774933804,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9834905660377359,
+              "recall": 0.9881516587677726,
+              "f1": 0.9858156028368794,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9980787704130644,
+              "recall": 1.0,
+              "f1": 0.9990384615384615,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193785,
+              3,
+              7,
+              2,
+              0,
+              0
+            ],
+            [
+              11,
+              39648,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.978423065488152,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9784205340277881,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9784205340277881,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9784205340277881,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9784205340277881,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9784205340277881,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9784205340277881,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9785008231622352,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9786920661884633,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9788862882399654,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9789666541162129,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9789641226050702,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9789641226050702,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9791537314750878,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9791486681989232,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9793387279976512,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9795317721856108,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9797252706500027,
+            "benign_fpr": 7.740057895633059e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9801111050867174,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9801915478088054,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9799885496650047,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9799834858854423,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9799784219027181,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9801676558089406,
+            "benign_fpr": 4.128030877670965e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "xgb_depth_10_est_100",
+      "model_family": "xgboost",
+      "params": {
+        "tree_method": "hist",
+        "random_state": 42,
+        "max_depth": 10,
+        "n_estimators": 100,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "compute_sample_weight('balanced', y_train)",
+      "train_time_sec": 69.408,
+      "val_predict_time_sec": 2.71,
+      "model_path": "artifacts/models/xgb_depth_10_est_100.joblib",
+      "model_file_size_bytes": 1385698,
+      "model_file_size_mb": 1.3215,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9778444141726587,
+          "benign_fpr": 0.00014448108071848378,
+          "benign_fp_count": 28,
+          "benign_total_count": 193797,
+          "alerts_total": 41261,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999927754240568,
+              "recall": 0.9998555189192815,
+              "f1": 0.999891635275298,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9998739220333854,
+              "recall": 0.9998487102549232,
+              "f1": 0.9998613159852239,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9586206896551724,
+              "recall": 0.9881516587677726,
+              "f1": 0.9731621936989499,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9952107279693486,
+              "recall": 1.0,
+              "f1": 0.9975996159385502,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193769,
+              5,
+              18,
+              5,
+              0,
+              0
+            ],
+            [
+              6,
+              39653,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.99,
+        "best_metrics": {
+          "threshold": 0.99,
+          "macro_f1": 0.9804339359320048,
+          "benign_fpr": 3.6120270179620945e-05,
+          "benign_fp_count": 7,
+          "benign_total_count": 193797,
+          "alerts_total": 41221,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9998297415683381,
+              "recall": 0.9999638797298204,
+              "f1": 0.9998968061503535,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9999747704107377,
+              "recall": 0.9993948410196929,
+              "f1": 0.9996847216091809,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9881235154394299,
+              "recall": 0.985781990521327,
+              "f1": 0.9869513641755635,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9990384615384615,
+              "recall": 1.0,
+              "f1": 0.9995189995189995,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193790,
+              1,
+              5,
+              1,
+              0,
+              0
+            ],
+            [
+              24,
+              39635,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              416,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9774633892538379,
+            "benign_fpr": 0.0001599611965097499,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9776524161373118,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9776524161373118,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9776524161373118,
+            "benign_fpr": 0.00015480115791266118,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9778418831511514,
+            "benign_fpr": 0.00014964111931557248,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9778444141726587,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9778469452449238,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9778469452449238,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9778469452449238,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9778469452449238,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9783074949687882,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.9783049634068792,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.9783074945232393,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.9783074945232393,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9783074945232393,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9783878604061437,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9783878604061437,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9783878604061437,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9783878604061437,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.9785786570840163,
+            "benign_fpr": 0.00010836081053886283,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.9789615910431534,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.9791537314750878,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.9791537314750878,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9792341742082712,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9794242341063389,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9794242341063389,
+            "benign_fpr": 8.25606175534193e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9800021994384019,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.9799946041432953,
+            "benign_fpr": 6.708050176215318e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.980077654980341,
+            "benign_fpr": 5.6760424567975766e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9800700592281245,
+            "benign_fpr": 5.6760424567975766e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9802563370772299,
+            "benign_fpr": 4.6440347373798355e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9804339359320048,
+            "benign_fpr": 3.6120270179620945e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    },
+    {
+      "run_id": "xgb_depth_10_est_300",
+      "model_family": "xgboost",
+      "params": {
+        "tree_method": "hist",
+        "random_state": 42,
+        "max_depth": 10,
+        "n_estimators": 300,
+        "n_jobs": -1
+      },
+      "sample_weight_mode": "compute_sample_weight('balanced', y_train)",
+      "train_time_sec": 182.914,
+      "val_predict_time_sec": 9.902,
+      "model_path": "artifacts/models/xgb_depth_10_est_300.joblib",
+      "model_file_size_bytes": 2818929,
+      "model_file_size_mb": 2.6883,
+      "validation": {
+        "reference_065": {
+          "threshold": 0.65,
+          "macro_f1": 0.9781146119982699,
+          "benign_fpr": 0.00013416100352430635,
+          "benign_fp_count": 26,
+          "benign_total_count": 193797,
+          "alerts_total": 41259,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.999927754986196,
+              "recall": 0.9998658389964757,
+              "f1": 0.9998967960328395,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 0.9998739220333854,
+              "recall": 0.9998487102549232,
+              "f1": 0.9998613159852239,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9608294930875576,
+              "recall": 0.9881516587677726,
+              "f1": 0.9742990654205608,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9961649089165868,
+              "recall": 1.0,
+              "f1": 0.9980787704130644,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193771,
+              5,
+              17,
+              4,
+              0,
+              0
+            ],
+            [
+              6,
+              39653,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              417,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "best_threshold": 0.99,
+        "best_metrics": {
+          "threshold": 0.99,
+          "macro_f1": 0.9806474495060152,
+          "benign_fpr": 2.580019298544353e-05,
+          "benign_fp_count": 5,
+          "benign_total_count": 193797,
+          "alerts_total": 41225,
+          "min_class_f1": 0.896551724137931,
+          "min_class_name": "WEB_ATTACK",
+          "per_class": {
+            "BENIGN": {
+              "precision": 0.9998606947719264,
+              "recall": 0.9999741998070145,
+              "f1": 0.9999174440683564,
+              "support": 193797
+            },
+            "DOS_DDOS": {
+              "precision": 1.0,
+              "recall": 0.9995461307647696,
+              "f1": 0.9997730138713745,
+              "support": 39659
+            },
+            "PORTSCAN": {
+              "precision": 0.9904761904761905,
+              "recall": 0.985781990521327,
+              "f1": 0.9881235154394299,
+              "support": 422
+            },
+            "BRUTE_FORCE": {
+              "precision": 0.9990384615384615,
+              "recall": 1.0,
+              "f1": 0.9995189995189995,
+              "support": 1039
+            },
+            "WEB_ATTACK": {
+              "precision": 1.0,
+              "recall": 0.8125,
+              "f1": 0.896551724137931,
+              "support": 16
+            },
+            "BOTNET": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 111
+            }
+          },
+          "confusion_matrix": [
+            [
+              193792,
+              0,
+              4,
+              1,
+              0,
+              0
+            ],
+            [
+              18,
+              39641,
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              6,
+              0,
+              416,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              1039,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0,
+              0,
+              13,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0,
+              0,
+              111
+            ]
+          ]
+        },
+        "eligible_threshold_count": 50,
+        "sweep_summary": [
+          {
+            "threshold": 0.5,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.51,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.52,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.53,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.54,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.55,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.56,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.57,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.58,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.59,
+            "macro_f1": 0.9780317918378773,
+            "benign_fpr": 0.00014448108071848378,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.6,
+            "macro_f1": 0.9780343228571654,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.61,
+            "macro_f1": 0.9780343228571654,
+            "benign_fpr": 0.00013932104212139508,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.62,
+            "macro_f1": 0.9781146119982699,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.63,
+            "macro_f1": 0.9781146119982699,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.64,
+            "macro_f1": 0.9781146119982699,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.65,
+            "macro_f1": 0.9781146119982699,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.66,
+            "macro_f1": 0.9781146119982699,
+            "benign_fpr": 0.00013416100352430635,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.67,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.68,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.69,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.7,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.71,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.72,
+            "macro_f1": 0.9781171430660965,
+            "benign_fpr": 0.00012900096492721766,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.73,
+            "macro_f1": 0.9783074949687882,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.74,
+            "macro_f1": 0.9783074949687882,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.75,
+            "macro_f1": 0.9783074949687882,
+            "benign_fpr": 0.00012384092633012896,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.76,
+            "macro_f1": 0.9784982916510995,
+            "benign_fpr": 0.00011868088773304024,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.77,
+            "macro_f1": 0.9786895346773274,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.78,
+            "macro_f1": 0.9786895346773274,
+            "benign_fpr": 0.00011352084913595153,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.79,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.8,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.81,
+            "macro_f1": 0.979073366055486,
+            "benign_fpr": 0.00010320077194177412,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.82,
+            "macro_f1": 0.9790758971629764,
+            "benign_fpr": 9.804073334468542e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.83,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.84,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.85,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.86,
+            "macro_f1": 0.9791562630370046,
+            "benign_fpr": 9.288069474759671e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.87,
+            "macro_f1": 0.979348854549985,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.88,
+            "macro_f1": 0.979348854549985,
+            "benign_fpr": 8.772065615050801e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.89,
+            "macro_f1": 0.979735397202338,
+            "benign_fpr": 7.740057895633059e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.9,
+            "macro_f1": 0.979735397202338,
+            "benign_fpr": 7.740057895633059e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.91,
+            "macro_f1": 0.9798133083669471,
+            "benign_fpr": 7.224054035924189e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.92,
+            "macro_f1": 0.9798133083669471,
+            "benign_fpr": 7.224054035924189e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.93,
+            "macro_f1": 0.9798107767542534,
+            "benign_fpr": 7.224054035924189e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.94,
+            "macro_f1": 0.9801991429515654,
+            "benign_fpr": 6.192046316506448e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.95,
+            "macro_f1": 0.980394013927603,
+            "benign_fpr": 5.6760424567975766e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.96,
+            "macro_f1": 0.9804770647558078,
+            "benign_fpr": 4.6440347373798355e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.97,
+            "macro_f1": 0.9804770642813544,
+            "benign_fpr": 4.128030877670965e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.98,
+            "macro_f1": 0.9804669371195697,
+            "benign_fpr": 4.128030877670965e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          },
+          {
+            "threshold": 0.99,
+            "macro_f1": 0.9806474495060152,
+            "benign_fpr": 2.580019298544353e-05,
+            "min_class_f1": 0.896551724137931,
+            "min_class_name": "WEB_ATTACK"
+          }
+        ]
+      }
+    }
+  ],
+  "candidate_winner": {
+    "run_id": "xgb_depth_10_est_300",
+    "model_family": "xgboost",
+    "params": {
+      "tree_method": "hist",
+      "random_state": 42,
+      "max_depth": 10,
+      "n_estimators": 300,
+      "n_jobs": -1
+    },
+    "chosen_threshold": 0.99,
+    "macro_f1": 0.9806474495060152,
+    "benign_fpr": 2.580019298544353e-05,
+    "min_class_name": "WEB_ATTACK",
+    "min_class_f1": 0.896551724137931
+  },
+  "stop_conditions": {
+    "triggered": false,
+    "reasons": [],
+    "flagged_runs": []
+  },
+  "frozen": true,
+  "production_artifact": {
+    "run_id": "xgb_depth_10_est_300",
+    "model_path": "artifacts/models/layer2_production.joblib",
+    "threshold": 0.99,
+    "onnx": null
+  }
+}

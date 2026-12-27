@@ -1,0 +1,18 @@
+{
+  "feature_order": [
+    "flow_duration_us",
+    "tot_fwd_pkts",
+    "tot_bwd_pkts",
+    "totlen_fwd_bytes",
+    "totlen_bwd_bytes",
+    "flow_bytes_per_s",
+    "flow_pkts_per_s",
+    "fwd_pkt_len_mean",
+    "bwd_pkt_len_mean",
+    "flow_iat_mean_us",
+    "syn_flag_cnt",
+    "rst_flag_cnt"
+  ],
+  "dtype": "float32",
+  "version": 1
+}

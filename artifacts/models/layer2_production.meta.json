@@ -1,0 +1,53 @@
+{
+  "run_id": "xgb_depth_10_est_300",
+  "model_family": "xgboost",
+  "params": {
+    "tree_method": "hist",
+    "random_state": 42,
+    "max_depth": 10,
+    "n_estimators": 300,
+    "n_jobs": -1
+  },
+  "feature_order": [
+    "flow_duration_us",
+    "tot_fwd_pkts",
+    "tot_bwd_pkts",
+    "totlen_fwd_bytes",
+    "totlen_bwd_bytes",
+    "flow_bytes_per_s",
+    "flow_pkts_per_s",
+    "fwd_pkt_len_mean",
+    "bwd_pkt_len_mean",
+    "flow_iat_mean_us",
+    "syn_flag_cnt",
+    "rst_flag_cnt"
+  ],
+  "dtype": "float32",
+  "schema_version": 1,
+  "classes": [
+    "BENIGN",
+    "DOS_DDOS",
+    "PORTSCAN",
+    "BRUTE_FORCE",
+    "WEB_ATTACK",
+    "BOTNET"
+  ],
+  "model_path": "artifacts/models/layer2_production.joblib",
+  "model_file_size_bytes": 2818929,
+  "model_file_size_mb": 2.6883,
+  "package_versions": {
+    "pandas": "2.2.3",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.6.1",
+    "xgboost": "3.4.1",
+    "shap": "0.54.1",
+    "onnx": "1.24.0",
+    "skl2onnx": "1.21.0",
+    "onnxruntime": "1.32.0",
+    "joblib": "1.6.0"
+  },
+  "frozen_threshold": 0.99,
+  "validation_macro_f1": 0.9806474495060152,
+  "validation_benign_fpr": 2.580019298544353e-05,
+  "source_model_path": "artifacts/models/xgb_depth_10_est_300.joblib"
+}

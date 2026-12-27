@@ -1,0 +1,48 @@
+classes:
+  - BENIGN
+  - DOS_DDOS
+  - PORTSCAN
+  - BRUTE_FORCE
+  - WEB_ATTACK
+  - BOTNET
+
+exclude_label: "insufficient_support"
+
+precedence_notes:
+  - "1. Labels marked 'Attempted' -> BENIGN"
+  - "2. Else any port scan label (including 'Infiltration - Portscan') -> PORTSCAN"
+  - "3. Else other 'Infiltration' and 'Heartbleed' -> insufficient_support (excluded)"
+  - "4. Unmapped label -> ValueError"
+
+mapping:
+  "BENIGN": "BENIGN"
+  # 1. Attempted -> BENIGN
+  "Botnet - Attempted": "BENIGN"
+  "DoS GoldenEye - Attempted": "BENIGN"
+  "DoS Hulk - Attempted": "BENIGN"
+  "DoS Slowhttptest - Attempted": "BENIGN"
+  "DoS Slowloris - Attempted": "BENIGN"
+  "FTP-Patator - Attempted": "BENIGN"
+  "Infiltration - Attempted": "BENIGN"
+  "SSH-Patator - Attempted": "BENIGN"
+  "Web Attack - Brute Force - Attempted": "BENIGN"
+  "Web Attack - SQL Injection - Attempted": "BENIGN"
+  "Web Attack - XSS - Attempted": "BENIGN"
+  # 2. Port scan -> PORTSCAN
+  "Portscan": "PORTSCAN"
+  "Infiltration - Portscan": "PORTSCAN"
+  # 3. Insufficient support -> excluded
+  "Infiltration": "insufficient_support"
+  "Heartbleed": "insufficient_support"
+  # 4. Remaining attacks
+  "DDoS": "DOS_DDOS"
+  "DoS GoldenEye": "DOS_DDOS"
+  "DoS Hulk": "DOS_DDOS"
+  "DoS Slowhttptest": "DOS_DDOS"
+  "DoS Slowloris": "DOS_DDOS"
+  "FTP-Patator": "BRUTE_FORCE"
+  "SSH-Patator": "BRUTE_FORCE"
+  "Web Attack - Brute Force": "WEB_ATTACK"
+  "Web Attack - SQL Injection": "WEB_ATTACK"
+  "Web Attack - XSS": "WEB_ATTACK"
+  "Botnet": "BOTNET"

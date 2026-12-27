@@ -1,0 +1,31 @@
+# Layer 1 Detection Rules
+rules:
+  R1_BLOCKLIST:
+    enabled: true
+    modes: ["replay", "live"]
+    class: "UNKNOWN"
+    description: "Source IP is in configured blocklist"
+    blocklist_ips: []
+
+  R2_PORT_SPREAD:
+    enabled: true
+    modes: ["replay", "live"]
+    class: "PORTSCAN"
+    description: "One source contacts more than threshold distinct destination ports on one host in window_sec"
+    window_sec: 10.0
+    distinct_ports_threshold: 50
+
+  R3_SYN_BURST:
+    enabled: true
+    modes: ["live"]
+    class: "DOS_DDOS"
+    description: "One source sends more than threshold SYN packets without ACK to one host in window_sec"
+    window_sec: 5.0
+    syn_without_ack_threshold: 200
+
+  R4_BAD_FLAGS:
+    enabled: true
+    modes: ["live"]
+    class: "PORTSCAN"
+    description: "TCP packet has SYN+FIN, NULL (no flags), or FIN+PSH+URG"
+    bad_flag_patterns: ["SYN_FIN", "NULL", "FIN_PSH_URG"]

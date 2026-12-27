@@ -1,0 +1,13 @@
+# Allowlist configuration
+# Allowlisted matches are still logged to JSONL with "suppressed": true,
+# and excluded from active unsuppressed counts/notifications.
+allowlist:
+  enabled: true
+  rules: []
+  # Example rule format:
+  # - src_ip: "10.0.0.5"         # optional
+  #   dst_ip: "10.0.0.10"        # optional
+  #   dst_port: 443              # optional (int)
+  #   protocol: "TCP"            # optional ("TCP", "UDP", "HTTP")
+  #   attack_type: "UNKNOWN"     # optional
+  #   reason: "Known scanner"    # optional

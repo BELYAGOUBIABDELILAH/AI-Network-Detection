@@ -1,0 +1,24 @@
+[Unit]
+Description=Hybrid AI Network IDS Live Flow Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ai-ids
+Group=ai-ids
+WorkingDirectory=/opt/ai-network-ids
+ExecStart=/opt/ai-network-ids/.venv/bin/python -m src.flow_monitor live --interface eth0 --config /opt/ai-network-ids/configs/config.yaml
+Restart=on-failure
+RestartSec=5
+AmbientCapabilities=CAP_NET_RAW
+CapabilityBoundingSet=CAP_NET_RAW
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+PrivateDevices=true
+ProtectSystem=strict
+ReadWritePaths=/opt/ai-network-ids/data
+
+[Install]
+WantedBy=multi-user.target

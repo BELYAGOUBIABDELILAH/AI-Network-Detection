@@ -1,0 +1,365 @@
+{
+  "stopped": false,
+  "config": {
+    "random_state": 42,
+    "split_ratios": {
+      "train": 0.7,
+      "val": 0.15,
+      "test": 0.15
+    },
+    "conflict_majority_threshold": 0.95,
+    "max_distinct_vector_loss_ratio": 0.5,
+    "fixture_sample_size": 500,
+    "port_spread_window_sec": 10.0,
+    "port_spread_threshold": 50
+  },
+  "csv_files": [
+    "friday.csv",
+    "monday.csv",
+    "thursday.csv",
+    "tuesday.csv",
+    "wednesday.csv"
+  ],
+  "raw_rows_per_csv": {
+    "friday.csv": 547557,
+    "monday.csv": 371624,
+    "thursday.csv": 362076,
+    "tuesday.csv": 322078,
+    "wednesday.csv": 496641
+  },
+  "total_raw_rows": 2099976,
+  "raw_label_counts": {
+    "BENIGN": 1582566,
+    "Portscan": 159066,
+    "DoS Hulk": 158468,
+    "DDoS": 95144,
+    "Infiltration - Portscan": 71767,
+    "DoS GoldenEye": 7567,
+    "Botnet - Attempted": 4067,
+    "FTP-Patator": 3972,
+    "DoS Slowloris": 3859,
+    "DoS Slowhttptest - Attempted": 3368,
+    "SSH-Patator": 2961,
+    "DoS Slowloris - Attempted": 1847,
+    "DoS Slowhttptest": 1740,
+    "Web Attack - Brute Force - Attempted": 1292,
+    "Botnet": 736,
+    "Web Attack - XSS - Attempted": 655,
+    "DoS Hulk - Attempted": 581,
+    "DoS GoldenEye - Attempted": 80,
+    "Web Attack - Brute Force": 73,
+    "Infiltration - Attempted": 45,
+    "Infiltration": 36,
+    "SSH-Patator - Attempted": 27,
+    "Web Attack - XSS": 18,
+    "Web Attack - SQL Injection": 13,
+    "FTP-Patator - Attempted": 12,
+    "Heartbleed": 11,
+    "Web Attack - SQL Injection - Attempted": 5
+  },
+  "initial_mapped_counts": {
+    "BENIGN": 1594545,
+    "DOS_DDOS": 266778,
+    "PORTSCAN": 230833,
+    "BRUTE_FORCE": 6933,
+    "WEB_ATTACK": 104,
+    "BOTNET": 736,
+    "insufficient_support": 47
+  },
+  "insufficient_support": {
+    "total": 47,
+    "by_raw_label": {
+      "Infiltration": 36,
+      "Heartbleed": 11
+    }
+  },
+  "drops": {
+    "step1_insufficient_support_excluded": 47,
+    "step2_non_tcp_udp": 2113,
+    "step2_non_ipv4": 0,
+    "step2_total": 2113,
+    "step3_invalid_base_fields": 0,
+    "step3_float32_overflow": 0,
+    "step3_total": 0,
+    "step4_conflict_resolution": {
+      "majority_threshold": 0.95,
+      "total_conflicting_vectors": 141,
+      "resolved": {
+        "vectors_total": 82,
+        "vectors_by_kept_class": {
+          "BENIGN": 0,
+          "DOS_DDOS": 0,
+          "PORTSCAN": 82,
+          "BRUTE_FORCE": 0,
+          "WEB_ATTACK": 0,
+          "BOTNET": 0
+        },
+        "kept_rows_total": 116231,
+        "kept_rows_per_class": {
+          "BENIGN": 0,
+          "DOS_DDOS": 0,
+          "PORTSCAN": 116231,
+          "BRUTE_FORCE": 0,
+          "WEB_ATTACK": 0,
+          "BOTNET": 0
+        },
+        "dropped_minority_rows_total": 217,
+        "dropped_minority_rows_per_class": {
+          "BENIGN": 217,
+          "DOS_DDOS": 0,
+          "PORTSCAN": 0,
+          "BRUTE_FORCE": 0,
+          "WEB_ATTACK": 0,
+          "BOTNET": 0
+        }
+      },
+      "dropped": {
+        "vectors_total": 59,
+        "vectors_with_class_present": {
+          "BENIGN": 59,
+          "DOS_DDOS": 0,
+          "PORTSCAN": 59,
+          "BRUTE_FORCE": 0,
+          "WEB_ATTACK": 0,
+          "BOTNET": 0
+        },
+        "dropped_rows_total": 5538,
+        "dropped_rows_per_class": {
+          "BENIGN": 2327,
+          "DOS_DDOS": 0,
+          "PORTSCAN": 3211,
+          "BRUTE_FORCE": 0,
+          "WEB_ATTACK": 0,
+          "BOTNET": 0
+        }
+      },
+      "distinct_vectors_before_per_class": {
+        "BENIGN": 1292123,
+        "DOS_DDOS": 264393,
+        "PORTSCAN": 2871,
+        "BRUTE_FORCE": 6931,
+        "WEB_ATTACK": 104,
+        "BOTNET": 736
+      },
+      "distinct_vectors_after_per_class": {
+        "BENIGN": 1291982,
+        "DOS_DDOS": 264393,
+        "PORTSCAN": 2812,
+        "BRUTE_FORCE": 6931,
+        "WEB_ATTACK": 104,
+        "BOTNET": 736
+      },
+      "distinct_vector_loss_per_class": {
+        "BENIGN": {
+          "distinct_vectors_before": 1292123,
+          "distinct_vectors_after": 1291982,
+          "distinct_vectors_lost": 141,
+          "distinct_vector_loss_ratio": 0.000109
+        },
+        "DOS_DDOS": {
+          "distinct_vectors_before": 264393,
+          "distinct_vectors_after": 264393,
+          "distinct_vectors_lost": 0,
+          "distinct_vector_loss_ratio": 0.0
+        },
+        "PORTSCAN": {
+          "distinct_vectors_before": 2871,
+          "distinct_vectors_after": 2812,
+          "distinct_vectors_lost": 59,
+          "distinct_vector_loss_ratio": 0.02055
+        },
+        "BRUTE_FORCE": {
+          "distinct_vectors_before": 6931,
+          "distinct_vectors_after": 6931,
+          "distinct_vectors_lost": 0,
+          "distinct_vector_loss_ratio": 0.0
+        },
+        "WEB_ATTACK": {
+          "distinct_vectors_before": 104,
+          "distinct_vectors_after": 104,
+          "distinct_vectors_lost": 0,
+          "distinct_vector_loss_ratio": 0.0
+        },
+        "BOTNET": {
+          "distinct_vectors_before": 736,
+          "distinct_vectors_after": 736,
+          "distinct_vectors_lost": 0,
+          "distinct_vector_loss_ratio": 0.0
+        }
+      }
+    },
+    "step5_duplicates": {
+      "dropped_rows_total": 525103,
+      "dropped_rows_per_class": {
+        "BENIGN": 297985,
+        "DOS_DDOS": 2385,
+        "PORTSCAN": 224731,
+        "BRUTE_FORCE": 2,
+        "WEB_ATTACK": 0,
+        "BOTNET": 0
+      }
+    }
+  },
+  "per_class_row_counts": {
+    "step1_post_label_mapping": {
+      "BENIGN": 1594545,
+      "DOS_DDOS": 266778,
+      "PORTSCAN": 230833,
+      "BRUTE_FORCE": 6933,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "step2_post_protocol_filter": {
+      "BENIGN": 1592511,
+      "DOS_DDOS": 266778,
+      "PORTSCAN": 230754,
+      "BRUTE_FORCE": 6933,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "step3_post_invalid_drop": {
+      "BENIGN": 1592511,
+      "DOS_DDOS": 266778,
+      "PORTSCAN": 230754,
+      "BRUTE_FORCE": 6933,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "step4_post_conflict_resolution": {
+      "BENIGN": 1589967,
+      "DOS_DDOS": 266778,
+      "PORTSCAN": 227543,
+      "BRUTE_FORCE": 6933,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "step5_post_dedup": {
+      "BENIGN": 1291982,
+      "DOS_DDOS": 264393,
+      "PORTSCAN": 2812,
+      "BRUTE_FORCE": 6931,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "train_vectors": {
+      "BENIGN": 904387,
+      "DOS_DDOS": 185075,
+      "PORTSCAN": 1968,
+      "BRUTE_FORCE": 4852,
+      "WEB_ATTACK": 73,
+      "BOTNET": 515
+    },
+    "val_vectors": {
+      "BENIGN": 193797,
+      "DOS_DDOS": 39659,
+      "PORTSCAN": 422,
+      "BRUTE_FORCE": 1039,
+      "WEB_ATTACK": 16,
+      "BOTNET": 111
+    },
+    "test_vectors": {
+      "BENIGN": 193798,
+      "DOS_DDOS": 39659,
+      "PORTSCAN": 422,
+      "BRUTE_FORCE": 1040,
+      "WEB_ATTACK": 15,
+      "BOTNET": 110
+    },
+    "train_weighted_by_original_row_count": {
+      "BENIGN": 1113388,
+      "DOS_DDOS": 186749,
+      "PORTSCAN": 116092,
+      "BRUTE_FORCE": 4854,
+      "WEB_ATTACK": 73,
+      "BOTNET": 515
+    },
+    "val_weighted_by_original_row_count": {
+      "BENIGN": 238248,
+      "DOS_DDOS": 40057,
+      "PORTSCAN": 40908,
+      "BRUTE_FORCE": 1039,
+      "WEB_ATTACK": 16,
+      "BOTNET": 111
+    },
+    "test_weighted_by_original_row_count": {
+      "BENIGN": 238331,
+      "DOS_DDOS": 39972,
+      "PORTSCAN": 70543,
+      "BRUTE_FORCE": 1040,
+      "WEB_ATTACK": 15,
+      "BOTNET": 110
+    }
+  },
+  "per_class_distinct_vector_counts": {
+    "step3_pre_conflict_resolution": {
+      "BENIGN": 1292123,
+      "DOS_DDOS": 264393,
+      "PORTSCAN": 2871,
+      "BRUTE_FORCE": 6931,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "step4_post_conflict_resolution": {
+      "BENIGN": 1291982,
+      "DOS_DDOS": 264393,
+      "PORTSCAN": 2812,
+      "BRUTE_FORCE": 6931,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "step5_post_dedup": {
+      "BENIGN": 1291982,
+      "DOS_DDOS": 264393,
+      "PORTSCAN": 2812,
+      "BRUTE_FORCE": 6931,
+      "WEB_ATTACK": 104,
+      "BOTNET": 736
+    },
+    "train": {
+      "BENIGN": 904387,
+      "DOS_DDOS": 185075,
+      "PORTSCAN": 1968,
+      "BRUTE_FORCE": 4852,
+      "WEB_ATTACK": 73,
+      "BOTNET": 515
+    },
+    "val": {
+      "BENIGN": 193797,
+      "DOS_DDOS": 39659,
+      "PORTSCAN": 422,
+      "BRUTE_FORCE": 1039,
+      "WEB_ATTACK": 16,
+      "BOTNET": 111
+    },
+    "test": {
+      "BENIGN": 193798,
+      "DOS_DDOS": 39659,
+      "PORTSCAN": 422,
+      "BRUTE_FORCE": 1040,
+      "WEB_ATTACK": 15,
+      "BOTNET": 110
+    }
+  },
+  "verification": {
+    "zero_shared_row_id_train_val": true,
+    "zero_shared_row_id_train_test": true,
+    "zero_shared_row_id_val_test": true,
+    "zero_shared_features_train_val": true,
+    "zero_shared_features_train_test": true,
+    "zero_shared_features_val_test": true,
+    "fixture_rows": 500,
+    "fixture_100pct_in_test_vectors": true,
+    "fixture_0pct_in_train_or_val_vectors": true,
+    "fixture_port_spread_window": {
+      "src_ip": "192.168.10.8",
+      "dst_ip": "192.168.10.50",
+      "t_start": "2017-07-06T18:13:41.921066",
+      "t_end": "2017-07-06T18:13:41.932850",
+      "span_sec": 0.011784,
+      "distinct_dst_ports": 51,
+      "pair_window_rows": 72
+    },
+    "feature_schema_validated": true
+  },
+  "documented_limitations": "Random split puts flows from the same attack session in train and test, so scores are optimistic."
+}
